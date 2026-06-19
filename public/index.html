@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CrewChat</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="app-container">
+      <div id="username-modal" class="modal">
+        <div class="modal-content">
+          <h1>Welcome to Chat</h1>
+          <p>Enter your username to join the conversation</p>
+          <input
+            type="text"
+            id="username-input"
+            placeholder="Enter your username..."
+            maxlength="20"
+            autocomplete="off"
+          />
+          <div class="username-hint">Maximum 20 characters</div>
+          <button id="join-btn" class="btn-primary">Join Chat</button>
+        </div>
+      </div>
+
+      <div id="chat-container" class="chat-container hidden">
+        <aside class="sidebar">
+          <div class="sidebar-header">
+            <h2>Active Users</h2>
+            <button
+              id="toggle-sidebar-mobile"
+              class="toggle-btn"
+              title="Close sidebar"
+            >
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+          <div class="users-list">
+            <div class="empty-users">No users yet</div>
+          </div>
+          <div class="sidebar-footer">
+            <button
+              id="dark-mode-toggle"
+              class="btn-icon"
+              title="Toggle dark mode"
+            >
+              <i class="fas fa-moon"></i>
+            </button>
+            <button id="leave-btn" class="btn-secondary">Leave Chat</button>
+          </div>
+        </aside>
+
+        <main class="chat-main">
+          <header class="chat-header">
+            <div class="header-left">
+              <button
+                id="toggle-sidebar"
+                class="toggle-btn"
+                title="Show sidebar"
+              >
+                <i class="fas fa-bars"></i>
+              </button>
+              <h1>CrewChat</h1>
+            </div>
+            <div class="header-right">
+              <span id="user-count" class="user-count">0 Online</span>
+            </div>
+          </header>
+
+          <div class="messages-container">
+            <div class="messages-list">
+              <div class="system-message welcome-message">
+                <i class="fas fa-info-circle"></i>
+                <span
+                  >Welcome to the chat! Type your message and hit Enter to
+                  send.</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <div id="typing-indicator" class="typing-indicator hidden">
+            <div class="typing-dot"></div>
+            <div class="typing-dot"></div>
+            <div class="typing-dot"></div>
+            <span id="typing-users-text"></span>
+          </div>
+
+          <footer class="chat-footer">
+            <div class="input-group">
+              <button id="emoji-btn" class="btn-icon" title="Add emoji">
+                <i class="fas fa-smile"></i>
+              </button>
+              <input
+                type="text"
+                id="message-input"
+                placeholder="Type a message..."
+                maxlength="500"
+                autocomplete="off"
+              />
+              <div class="char-count"><span id="char-count">0</span>/500</div>
+              <button id="send-btn" class="btn-primary btn-send">
+                <i class="fas fa-paper-plane"></i>
+              </button>
+            </div>
+          </footer>
+        </main>
+      </div>
+    </div>
+
+    <div id="emoji-picker" class="emoji-picker hidden">
+      <div class="emoji-grid">
+        <span class="emoji" data-emoji="😀">😀</span>
+        <span class="emoji" data-emoji="😂">😂</span>
+        <span class="emoji" data-emoji="😍">😍</span>
+        <span class="emoji" data-emoji="🥰">🥰</span>
+        <span class="emoji" data-emoji="😎">😎</span>
+        <span class="emoji" data-emoji="🤔">🤔</span>
+        <span class="emoji" data-emoji="😅">😅</span>
+        <span class="emoji" data-emoji="🤣">🤣</span>
+        <span class="emoji" data-emoji="😇">😇</span>
+        <span class="emoji" data-emoji="🙌">🙌</span>
+        <span class="emoji" data-emoji="👍">👍</span>
+        <span class="emoji" data-emoji="❤️">❤️</span>
+        <span class="emoji" data-emoji="🔥">🔥</span>
+        <span class="emoji" data-emoji="✨">✨</span>
+        <span class="emoji" data-emoji="🎉">🎉</span>
+        <span class="emoji" data-emoji="😢">😢</span>
+        <span class="emoji" data-emoji="😡">😡</span>
+        <span class="emoji" data-emoji="🤯">🤯</span>
+        <span class="emoji" data-emoji="💯">💯</span>
+        <span class="emoji" data-emoji="🚀">🚀</span>
+      </div>
+    </div>
+
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
